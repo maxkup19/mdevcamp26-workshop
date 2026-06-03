@@ -76,11 +76,11 @@
   }
   ```
   - Dependencies and versions are defined in `libs.versions.toml`
-- [ ] In Xcode add new build phase for building KMP
+- [x] In Xcode add new build phase for building KMP
   - above compile sources step, add new run script phase with following content:
   ```
   cd "$SRCROOT/.."
-  ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+  ./gradlew :shared:embedSwiftExportForXcode
   ```
   - from now on, KMP framework will build and embed automatically into iOS app. You should be able to access this framework using `import Shared`
 - [ ] Move domain models from androidApp module into shared/commonMain module
