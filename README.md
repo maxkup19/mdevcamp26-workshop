@@ -83,7 +83,7 @@
   ./gradlew :shared:embedSwiftExportForXcode
   ```
   - from now on, KMP framework will build and embed automatically into iOS app. You should be able to access this framework using `import Shared`
-- [ ] Move domain models from androidApp module into shared/commonMain module
+- [x] Move domain models from androidApp module into shared/commonMain module
   - fix imports for androidApp module
   - rebuild iOS app with shared framework and replace Swift domain models with shared ones (don't forget to import Shared)
   - you can use annotation `@HiddenFromObjC` in Kotlin shared module to hide objects for iOS
@@ -103,6 +103,7 @@
 - [ ] Remove unnecessary iOS objects - viewModels, domain models, WCApi (they will be replaced with equivalent objects from shared module)
   - You might need to remove/comment out some parts of views for the iOS app to build
 - [ ] Write `startKoin` function in `iosMain` which will startKoin with sharedModule dependencies for iOS app
+
 ##### Session 3 - The Bridge & Polish
 - [ ] Add SKIE dependency for Shared module
   - add `skie = "0.10.12"` into versions section, add `skie = { id = "co.touchlab.skie", version.ref = "skie" }` into plugins section

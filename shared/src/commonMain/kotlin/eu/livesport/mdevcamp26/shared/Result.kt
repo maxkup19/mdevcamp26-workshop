@@ -1,4 +1,4 @@
-package eu.livesport.mdevcamp26.domain.repository.model
+package eu.livesport.mdevcamp26.shared
 
 sealed interface Result<out T> {
     data class Success<T>(val data: T) : Result<T>

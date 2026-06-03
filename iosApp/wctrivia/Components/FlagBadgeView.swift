@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct FlagBadgeView: View {
-	let url: URL?
+	let url: String?
 	let size: CGFloat
 
 	var body: some View {
-		AsyncImage(url: url) { phase in
+		AsyncImage(url: url.flatMap { URL(string: $0) }) { phase in
 			switch phase {
 			case let .success(image):
 				image.resizable().scaledToFill()

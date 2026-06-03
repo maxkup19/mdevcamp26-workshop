@@ -1,4 +1,4 @@
-package eu.livesport.mdevcamp26.domain.repository.model
+package eu.livesport.mdevcamp26.shared
 
 data class Country(
     val code: String,

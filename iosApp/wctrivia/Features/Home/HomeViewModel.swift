@@ -1,19 +1,20 @@
 import Foundation
 import Combine
+import Shared
 
 @MainActor
 final class HomeViewModel: ObservableObject {
-	
-	enum ViewState: Equatable {
+
+	enum ViewState {
 		case content(HomeData)
 		case error(String)
 		case loading
 	}
-	
+
 	@Published private(set) var viewState: ViewState = .loading
 
     func load() async {
-		guard viewState == .loading else { return }
+		guard case .loading = viewState else { return }
         do {
 			viewState = .content(try await WCApi.main())
         } catch {

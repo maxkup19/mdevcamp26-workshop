@@ -1,4 +1,5 @@
 import SwiftUI
+import Shared
 
 struct HomeView: View {
 
@@ -46,7 +47,7 @@ struct HomeView: View {
 				visibleCount: filteredGroups(from: data).reduce(0) { $0 + $1.countries.count }
 			)
 			groups(filteredGroups(from: data))
-			countdownSection(kickoff: data.kickoff, stadium: data.stadium)
+			countdownSection(kickoff: data.kickoffMs.toDate(), stadium: data.stadium)
 				.padding(.bottom, 48)
 		}
 		.padding(.horizontal, 20)
@@ -127,7 +128,7 @@ struct HomeView: View {
 
 	// MARK: - Groups
 
-	private func groups(_ groups: [CountryGroup]) -> some View {
+	private func groups(_ groups: [WcGroup]) -> some View {
 		VStack(spacing: 12) {
 			ForEach(groups, id: \.name) { group in
 				GroupCardView(group: group, theme: theme) { country in
@@ -146,7 +147,7 @@ struct HomeView: View {
 		.padding(.top, 28)
 	}
 
-	private func filteredGroups(from response: HomeData) -> [CountryGroup] {
+	private func filteredGroups(from response: HomeData) -> [WcGroup] {
 		guard !searchQuery.isEmpty else {
 			return response.groups
 		}
@@ -154,7 +155,7 @@ struct HomeView: View {
 		let q = searchQuery.lowercased()
 		return response.groups.compactMap { group in
 			let filtered = group.countries.filter { $0.name.lowercased().contains(q) }
-			return filtered.isEmpty ? nil : CountryGroup(name: group.name, countries: filtered)
+			return filtered.isEmpty ? nil : WcGroup(name: group.name, countries: filtered)
 		}
 	}
 }
@@ -162,7 +163,7 @@ struct HomeView: View {
 // MARK: - Group Card
 
 private struct GroupCardView: View {
-	let group: CountryGroup
+	let group: WcGroup
 	let theme: Theme
 	let onTap: (Country) -> Void
 
@@ -175,7 +176,7 @@ private struct GroupCardView: View {
 
 			let rows = group.countries.chunked(into: 2)
 			VStack(spacing: 8) {
-				ForEach(rows, id: \.self) { row in
+				ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
 					HStack(spacing: 8) {
 						ForEach(row, id: \.code) { country in
 							CountryTileView(country: country, theme: theme)

@@ -1,4 +1,5 @@
 import SwiftUI
+import Shared
 
 struct CountryDetailView: View {
 
@@ -114,8 +115,8 @@ struct CountryDetailView: View {
 		}
 	}
 
-	private func heroFlag(url: URL?) -> some View {
-		AsyncImage(url: url) { phase in
+	private func heroFlag(url: String?) -> some View {
+		AsyncImage(url: url.flatMap { URL(string: $0) }) { phase in
 			switch phase {
 			case let .success(image):
 				image.resizable().scaledToFill()

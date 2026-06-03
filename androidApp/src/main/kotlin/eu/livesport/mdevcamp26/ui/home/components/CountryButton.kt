@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import eu.livesport.mdevcamp26.domain.repository.model.Country
+import eu.livesport.mdevcamp26.shared.Country
 import eu.livesport.mdevcamp26.ui.theme.WcButtonLabel
 import eu.livesport.mdevcamp26.ui.theme.WcTheme
 
