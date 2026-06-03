@@ -284,9 +284,7 @@ struct CountryDetailView: View {
 	// MARK: - Back button
 
 	private var backButton: some View {
-		Button {
-			dismiss()
-		} label: {
+        Button(action: dismiss.callAsFunction) {
 			Image(systemName: "chevron.left")
 				.font(.system(size: 14, weight: .semibold))
 				.foregroundStyle(theme.accentInk)
