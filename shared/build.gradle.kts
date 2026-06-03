@@ -9,7 +9,7 @@ plugins {
 kotlin {
     android {
         namespace = "eu.livesport.mdevcamp26.shared"
-        compileSdk = 36
+        compileSdk = 37
         minSdk = 24
 
         compilations.all {
@@ -21,19 +21,13 @@ kotlin {
         }
     }
 
-    iosArm64()
-    iosSimulatorArm64()
-
     val xcfName = "Shared"
 
-    iosArm64 {
-        binaries.framework {
-            baseName = xcfName
-        }
-    }
-
-    iosSimulatorArm64 {
-        binaries.framework {
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach {
+        it.binaries.framework {
             baseName = xcfName
         }
     }
