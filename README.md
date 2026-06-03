@@ -16,7 +16,7 @@
   - wait for Gradle sync after adding
 - [x] Add the new module as a dependency for Android app
   - build.gradle.kts in android module, dependencies scope, add `implementation(project(":shared"))`
-- [ ] Replace content of `build.gradle.kts` in shared module
+- [x] Replace content of `build.gradle.kts` in shared module
   - use this predefined content
   ```
   import org.jetbrains.kotlin.gradle.dsl.JvmTarget
