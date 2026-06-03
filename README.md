@@ -9,30 +9,30 @@
 #### Tasks
 
 ##### Session 1 - Deconstruction & Extraction
-- [ ] Add new KMP module
+- [x] Add new KMP module
   - In Android Studio, File -> New -> New Module -> Kotlin Multiplatform Shared Module
   - For module name type `shared`, for package name type `eu.livesport.mdevcamp26.shared`
   - uncheck test modules
   - wait for Gradle sync after adding
-- [ ] Add the new module as a dependency for Android app
+- [x] Add the new module as a dependency for Android app
   - build.gradle.kts in android module, dependencies scope, add `implementation(project(":shared"))`
 - [ ] Replace content of `build.gradle.kts` in shared module
   - use this predefined content
   ```
   import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-  
+
   plugins {
       alias(libs.plugins.kotlin.multiplatform)
       alias(libs.plugins.kotlin.serialization)
       alias(libs.plugins.android.multiplatform.library)
   }
-  
+
   kotlin {
       android {
           namespace = "eu.livesport.mdevcamp26.shared"
           compileSdk = 36
           minSdk = 24
-  
+
           compilations.all {
               compileTaskProvider.configure {
                   compilerOptions {
@@ -41,24 +41,24 @@
               }
           }
       }
-  
+
       iosArm64()
       iosSimulatorArm64()
-  
+
       val xcfName = "Shared"
-  
+
       iosArm64 {
           binaries.framework {
               baseName = xcfName
           }
       }
-  
+
       iosSimulatorArm64 {
           binaries.framework {
               baseName = xcfName
           }
       }
-  
+
       sourceSets {
           commonMain.dependencies {
               implementation(libs.koin.core)

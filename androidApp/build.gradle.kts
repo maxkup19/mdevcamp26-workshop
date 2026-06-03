@@ -38,6 +38,8 @@ dependencies {
     implementation(composeBom)
     debugImplementation(composeBom)
 
+    implementation(project(":shared"))
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material3)
