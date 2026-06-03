@@ -1,4 +1,7 @@
+@file:OptIn(ExperimentalSwiftExportDsl::class)
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -21,14 +24,21 @@ kotlin {
         }
     }
 
-    val xcfName = "Shared"
+    iosArm64()
+    iosSimulatorArm64()
 
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach {
-        it.binaries.framework {
-            baseName = xcfName
+    swiftExport {
+        // Set the root module name
+        moduleName = "Shared"
+
+        // Set the collapse rule
+        // Removes package prefix from generated Swift code
+        flattenPackage = "eu.livesport.mdevcamp26.shared"
+
+
+        // Provide compiler arguments to link tasks
+        configure {
+            freeCompilerArgs.add("-Xexpect-actual-classes")
         }
     }
 
